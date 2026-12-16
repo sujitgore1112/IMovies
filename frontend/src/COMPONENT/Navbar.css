@@ -1,0 +1,157 @@
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 80px;
+  background: #0a0a0f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid #1c1c26;
+}
+
+.nav-Logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav-Logo img {
+  height: 50px;
+  width: 120px;
+  object-fit: contain;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  flex: 1;
+  justify-content: space-between;
+  margin-left: 40px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  margin: 0 auto;
+}
+
+.nav-link a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link a:hover,
+.nav-link a.active {
+  color: #e50914;
+}
+
+.serchBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #14141c;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 1px solid #2a2a36;
+}
+
+.serchBar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  width: 150px;
+  font-size: 14px;
+}
+
+.login-btn {
+  background-color: #e50914;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background-color: #b80710;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-hello {
+  color: #f5c518;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  nav {
+    padding: 10px 20px;
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    margin: 0;
+    padding: 15px 0 20px;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .serchBar input {
+    width: 100%;
+  }
+
+  .login-btn {
+    width: 100%;
+  }
+
+  .nav-user {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
