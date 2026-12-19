@@ -25,11 +25,6 @@ function Navbar() {
     navigate(value ? `/movies?search=${encodeURIComponent(value)}` : '/movies', { replace: true })
   }
 
-  const handleChange = (e) => {
-    setQuery(e.target.value)
-    goSearch(e.target.value)
-  }
-
   const handleLogout = () => {
     logout()
     navigate('/')
@@ -51,6 +46,8 @@ function Navbar() {
         <div className="nav-link">
           <NavLink to="/" end className={linkClass}>Home</NavLink>
           <NavLink to="/movies" className={linkClass}>Movie</NavLink>
+          {user && <NavLink to="/watchlist" className={linkClass}>Watchlist</NavLink>}
+          {user?.isAdmin && <NavLink to="/admin" className={linkClass}>Admin</NavLink>}
           <NavLink to="/about" className={linkClass}>About</NavLink>
         </div>
 
@@ -60,7 +57,10 @@ function Navbar() {
             type="text"
             placeholder="Search movies..."
             value={query}
-            onChange={handleChange}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              goSearch(e.target.value)
+            }}
           />
         </form>
 

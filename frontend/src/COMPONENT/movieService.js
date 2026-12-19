@@ -1,24 +1,14 @@
+import api from './api'
 
-import axios from 'axios'
+export const getAllMovies = async () => (await api.get('/movies')).data.data
+export const getMovieById = async (id) => (await api.get(`/movies/${id}`)).data.data
+export const createMovie = async (data) => (await api.post('/movies', data)).data.data
+export const updateMovie = async (id, data) => (await api.put(`/movies/${id}`, data)).data.data
+export const deleteMovie = async (id) => (await api.delete(`/movies/${id}`)).data
 
-const API_URL = 'http://localhost:5000/api/movies'
+export const getWatchlist = async () => (await api.get('/watchlist')).data.data
+export const toggleWatchlist = async (id) => (await api.post(`/watchlist/${id}`)).data
 
-export const getAllMovies = async () => {
-    try {
-        const response = await axios.get(API_URL)
-        return response.data.data
-    } catch (error) {
-        console.log('Error fetching movies:', error)
-        throw error
-    }
-}
-
-export const getMovieById = async (id) => {
-    try {
-        const response = await axios.get(`${API_URL}/${id}`)
-        return response.data.data
-    } catch (error) {
-        console.log('Error fetching movie:', error)
-        throw error
-    }
-}
+export const getReviews = async (id) => (await api.get(`/movies/${id}/reviews`)).data
+export const addReview = async (id, data) => (await api.post(`/movies/${id}/reviews`, data)).data
+export const deleteReview = async (id) => (await api.delete(`/reviews/${id}`)).data

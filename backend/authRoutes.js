@@ -1,27 +1,19 @@
 import express from "express";
-import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { User, getSecret, isAdminEmail } from "./shared.js";
 
 const router = express.Router();
 
-const userSchema = new mongoose.Schema(
-    {
-        name: { type: String, required: true, trim: true },
-        email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-        password: { type: String, required: true },
-    },
-    { timestamps: true }
-);
-
-const User = mongoose.models.User || mongoose.model("User", userSchema);
-
 const makeToken = (user) =>
-    jwt.sign({ id: user._id }, process.env.JWT_SECRET || "imovies_secret_key", {
-        expiresIn: "7d",
-    });
+    jwt.sign({ id: user._id }, getSecret(), { expiresIn: "7d" });
 
-const safeUser = (u) => ({ id: u._id, name: u.name, email: u.email });
+const safeUser = (u) => ({
+    id: u._id,
+    name: u.name,
+    email: u.email,
+    isAdmin: isAdminEmail(u.email),
+});
 
 router.post("/signup", async (req, res) => {
     try {
